@@ -33,6 +33,6 @@ q=(x=k[i++],g,f=Q[x])=>x=='('?(f=e(0),i++,f):k[i]=='('?(g=A([]),()=>f?f(g):t('#N
 :x[1]<'A'?(x=x.split(':').map(C),d.push(f=[...x[0],...x[1]??x[0]]),(g=()=>G(...x[0])).q=f,g):()=>x=='TRUE'
 return e(0)}
 for([,x,o,y]of(f.readFileSync('/input/'+i+'/workbook.txt')+'').replace(/\$/g,'').matchAll(/(\w+)\t(['=]?)(.*)/g)){let z=S[C(x)]={f:x,d:[]}
-o>'('?(z.a=P(y,z.d),F.push(z)):z.v=o?y:y=='TRUE'||y!='FALSE'&&(isNaN(y)?y:+y)}
+o>'('?(z.a=P(y,z.d),F.push(z)):z.v=o?y:y=='TRUE'||y!='FALSE'&&(+y==y?+y:y)}
 for(x of F){y=new Set([x.d]);for(o of y)for(q of o)K(q,H).map(h=>h&&y.add(h.d,h==x&&(x.v='#CIRC!')))}
 f.mkdirSync(o='/output/'+i);f.writeFileSync(o+'/values.txt',F.map(z=>`${z.f}\t${N(y=V(...C(z.f)))|X(y)?y:Z(y)?'"'+y+'"':s(y)}\n`).join(''))}
