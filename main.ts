@@ -24,7 +24,7 @@ LEFT:([a,c])=>s(a()).slice(0,c()),RIGHT:([a,c=()=>1])=>s(a()).slice(-c()),LEN:([
 DATE:([y,m,d])=>(y=Date.UTC(y(),m()-1,d())/864e5+25569)<61?t('#NUM!'):y,
 YEAR:Y(0),MONTH:Y(1),DAY:Y(2)},
 O=(o,a,e)=>o=='&'?()=>s(a())+s(e()):o>';'&o<'?'?(x=d(a(),e()))=>eval(x+(o=='='?'==':o=='<>'?'!=':o)+0)
-:(x=n(a()),y=n(e()))=>o=='/'&!y?t('#DIV/0!'):o=='^'?!x&!y|isNaN(x**=y)?t('#NUM!'):x:eval(x+o+'('+y+')'),
+:(x=n(a()),y=n(e()))=>o=='/'&!y?t('#DIV/0!'):o=='^'?!y|isNaN(x**=y)?t('#NUM!'):x:eval(x+o+'('+y+')'),
 P=(s,d)=>{let k=s.match(/"[^"]*"|[\w.:]+|[<>=]+|./g),i=0,
 A=g=>k[i++]==')'?g:A([...g,e(0)]),
 e=(l,a=l>4?u():e(l+1))=>{for(;L[l]?.includes(k[i]);)a=O(k[i++],a,e(l+1));return a},
@@ -35,4 +35,4 @@ return e(0)}
 for([,x,o,y]of(f.readFileSync('/input/'+i+'/workbook.txt')+'').replace(/\$/g,'').matchAll(/(\w+)\t(['=]?)(.*)/g)){let z=S[C(x)]={f:x,d:[]}
 o>'('?(z.a=P(y,z.d),F.push(z)):z.v=o?y:y=='TRUE'||y!='FALSE'&&(+y==y?+y:y)}
 for(x of F){y=new Set([x.d]);for(o of y)for(q of o)K(q,H).map(h=>h&&y.add(h.d,h==x&&(x.v='#CIRC!')))}
-f.mkdirSync(o='/output/'+i);f.writeFileSync(o+'/values.txt',F.map(z=>`${z.f}\t${N(y=V(...C(z.f)))|X(y)?y:Z(y)?'"'+y+'"':s(y)}\n`).join(''))}
+f.mkdirSync(o='/output/'+i);f.writeFileSync(o+'/values.txt',F.map(z=>`${z.f}\t${X(y=V(0,0,z))?y:Z(y)?'"'+y+'"':s(y)}\n`).join(''))}
